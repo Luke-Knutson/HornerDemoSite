@@ -380,51 +380,121 @@ nav li ul a:hover {
   padding: 30px 8px;
 }
 
-/* Hero */
+/* HERO IMAGE SLIDER */
 .hero {
-  background: linear-gradient(120deg, var(--navy) 0%, #123a68 55%, var(--blue) 100%);
-  color: #fff;
-  text-align: center;
-  padding: 90px 0;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: none;
 }
 
-.hero h1 {
-  font-size: clamp(32px, 6vw, 64px);
-  letter-spacing: .06em;
-  margin: 0 0 8px;
-  line-height: 1.1;
+.hero-slider {
+  position: relative;
+  width: 100%;
+  min-height: 300px;
+  max-height: 650px;
+  overflow: hidden;
+  background: #0c2340;
 }
 
-.hero p {
-  font-size: clamp(18px, 2.4vw, 26px);
-  margin: 0 0 30px;
-  letter-spacing: .04em;
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
 }
 
-.hero .btns {
+.hero-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hero-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center;
+}
+
+/* SLIDER ARROWS */
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.hero-arrow:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.hero-arrow.prev {
+  left: 20px;
+}
+
+.hero-arrow.next {
+  right: 20px;
+}
+
+/* SLIDE DOTS */
+.hero-dots {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
-  gap: 16px;
-  justify-content: center;
-  flex-wrap: wrap;
+  gap: 10px;
+  z-index: 5;
 }
 
-.hero .btn {
-  background: #fff;
-  color: var(--navy);
+.hero-dots button {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: #b9b6ae;
+  cursor: pointer;
 }
 
-.hero .btn:hover {
-  background: #dbe7f5;
+.hero-dots button.active {
+  background: #72706b;
 }
 
-.hero .btn.ghost {
-  background: transparent;
-  color: #fff;
-}
+/* MOBILE */
+@media (max-width: 700px) {
+  .hero-slider {
+    min-height: 180px;
+  }
 
-.hero .btn.ghost:hover {
-  background: #fff;
-  color: var(--navy);
+  .hero-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .hero-arrow.prev {
+    left: 10px;
+  }
+
+  .hero-arrow.next {
+    right: 10px;
+  }
+
+  .hero-dots {
+    bottom: 10px;
+  }
 }
 
 /* Quick links */

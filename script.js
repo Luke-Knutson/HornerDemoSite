@@ -1,22 +1,42 @@
-// Load the YouTube player only when the visitor clicks play.
-// This keeps the initial page load lighter.
-document.addEventListener("DOMContentLoaded", function () {
-  const playButton = document.getElementById("play");
-  const videoContainer = document.getElementById("vid");
 
-  if (!playButton || !videoContainer) {
-    return;
-  }
+const heroSlides = document.querySelectorAll(".hero-slide");
+const heroDots = document.querySelectorAll(".hero-dots button");
+const heroPrev = document.querySelector(".hero-arrow.prev");
+const heroNext = document.querySelector(".hero-arrow.next");
 
-  playButton.addEventListener("click", function (event) {
-    event.preventDefault();
+let currentSlide = 0;
+let heroTimer;
 
-    const iframe = document.createElement("iframe");
-    iframe.src = "https://www.youtube.com/embed/lvXGmKw1vyg?autoplay=1";
-    iframe.title = "Horner video";
-    iframe.allow = "autoplay; encrypted-media";
-    iframe.allowFullscreen = true;
+function showHeroSlide(index) {
+  heroSlides[currentSlide].classList.remove("active");
+  heroDots[currentSlide].classList.remove("active");
 
-    videoContainer.replaceChildren(iframe);
-  });
+  currentSlide = (index + heroSlides.length) % heroSlides.length;
+
+  heroSlides[currentSlide].classList.add("active");
+  heroDots[currentSlide].classList.add("active");
+
+  resetHeroTimer();
+}
+
+function nextHeroSlide() {
+  showHeroSlide(currentSlide + 1);
+}
+
+function previousHeroSlide() {
+  showHeroSlide(currentSlide - 1);
+}
+
+function resetHeroTimer() {
+  clearInterval(heroTimer);
+  heroTimer = setInterval(nextHeroSlide, 5000);
+}
+
+heroNext.addEventListener("click", nextHeroSlide);
+heroPrev.addEventListener("click", previousHeroSlide);
+
+heroDots.forEach((dot, index) => {
+  dot.addEventListener("click", () => showHeroSlide(index));
 });
+
+resetHeroTimer();
